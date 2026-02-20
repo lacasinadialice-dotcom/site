@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Casina di Alice | Ristorante Bio-Veg a Livorno</title>
+    <meta name="description" content="La Casina di Alice - Buono, sano, vegano. Ristorante bio-veg a Livorno dal 2013. Atmosfera familiare e cucina creativa.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --verde-bio: #5B7C58;
+            --verde-chiaro: #8FA88B;
+            --rosa-cipria: #F4E7E7;
+            --rosa-scuro: #D4A5A5;
+            --bianco: #FDFCF8;
+            --marrone: #3D3D3D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bianco);
+            color: var(--marrone);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo-text {
+            font-family: 'Playfair Display', serif;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(253, 252, 248, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--verde-bio);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .logo-text {
+            color: var(--verde-bio);
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--marrone);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--verde-bio);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--verde-bio);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .prenota-btn {
+            background: var(--verde-bio);
+            color: white !important;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            transition: all 0.3s !important;
+        }
+
+        .prenota-btn:hover {
+            background: var(--verde-chiaro);
+            transform: translateY(-2px);
+        }
+
+        .prenota-btn::after {
+            display: none !important;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--rosa-cipria) 0%, var(--bianco) 100%);
+            padding: 120px 5% 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(139,168,135,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--verde-bio);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            color: var(--verde-bio);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .hero-address {
+            background: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--verde-bio);
+            color: white;
+            box-shadow: 0 10px 30px rgba(91, 124, 88, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(91, 124, 88, 0.4);
+            background: var(--verde-chiaro);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--verde-bio);
+            border: 2px solid var(--verde-bio);
+        }
+
+        .btn-secondary:hover {
+            background: var(--verde-bio);
+            color: white;
+        }
+
+        .atmosfera {
+            padding: 5rem 5%;
+            background: var(--verde-bio);
+            color: white;
+            text-align: center;
+        }
+
+        .atmosfera-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .atmosfera h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .storia {
+            padding: 6rem 5%;
+            background: white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--verde-bio);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .storia-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .storia-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .storia-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .storia-highlight {
+            background: var(--rosa-cipria);
+            padding: 2rem;
+            border-radius: 20px;
+            border-left: 4px solid var(--verde-bio);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--verde-bio);
+        }
+
+        .storia-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bianco);
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            color: var(--verde-bio);
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .menu-section {
+            padding: 6rem 5%;
+            background: var(--rosa-cipria);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--verde-bio);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-card h3 {
+            color: var(--verde-bio);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .menu-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #ddd;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            color: var(--verde-bio);
+            font-weight: 700;
+        }
+
+        .allergeni {
+            font-size: 0.8rem;
+            color: #999;
+            background: var(--bianco);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        .menu-note {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .menu-note p {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        .menu-note strong {
+            color: var(--verde-bio);
+        }
+
+        .prenotazione {
+            padding: 6rem 5%;
+            background: var(--marrone);
+            color: white;
+        }
+
+        .prenotazione .section-header h2 {
+            color: white;
+        }
+
+        .prenotazione .section-header p {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .booking-widget {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 1rem;
+            border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--verde-chiaro);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .btn-verde {
+            background: var(--verde-bio);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-verde:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background: var(--verde-chiaro);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--verde-chiaro);
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #2a2a2a;
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--verde-chiaro);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--verde-chiaro);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #666;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #555;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .social-links a:hover {
+            background: var(--verde-bio);
+            border-color: var(--verde-bio);
+            color: white;
+        }
+
+        .legal-section {
+            background: #1a1a1a;
+            padding: 2rem 5%;
+            border-top: 1px solid #333;
+            text-align: center;
+        }
+
+        .legal-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .legal-content p {
+            color: #888;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .legal-content a {
+            color: var(--verde-chiaro);
+            text-decoration: underline;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .legal-content a:hover {
+            color: white;
+        }
+
+        .legal-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .legal-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .legal-links a:hover {
+            color: var(--verde-chiaro);
+        }
+
+        /* Pagine legali nascoste */
+        .legal-page {
+            display: none;
+            padding: 120px 5% 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bianco);
+            min-height: 100vh;
+        }
+
+        .legal-page.active {
+            display: block;
+        }
+
+        .legal-page h1 {
+            color: var(--verde-bio);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .legal-page h2 {
+            color: var(--verde-bio);
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--rosa-cipria);
+        }
+
+        .legal-page h3 {
+            color: var(--verde-bio);
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .legal-page p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .legal-page a {
+            color: var(--verde-bio);
+        }
+
+        .legal-page ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .legal-page li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            color: var(--verde-bio);
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .highlight-box {
+            background: var(--rosa-cipria);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--verde-bio);
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .cookie-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .cookie-table th,
+        .cookie-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .cookie-table th {
+            background-color: var(--verde-bio);
+            color: white;
+        }
+
+        .cookie-table tr:nth-child(even) {
+            background-color: var(--rosa-cipria);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .storia-content {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .legal-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HOME PAGE -->
+    <div id="home-page">
+        <nav id="navbar">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <div class="logo-icon">🌿</div>
+                <span class="logo-text">La Casina di Alice</span>
+            </a>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')">La Nostra Storia</a></li>
+                <li><a onclick="showPage('home')">Menu</a></li>
+                <li><a onclick="showPage('home')" class="prenota-btn">Prenota Ora</a></li>
+            </ul>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-badge">Bio • Veg • Dal 2013</span>
+                <h1>Buono, sano, vegano</h1>
+                <p class="hero-subtitle">
+                    Scopri il piacere di una cucina che nutre il corpo e la mente, 
+                    in un'atmosfera familiare dove ogni piatto racconta una storia di passione, 
+                    rispetto per la natura e amore per gli animali.
+                </p>
+                <div class="hero-address">
+                    📍 Via Leonardo Cambini 14, Livorno
+                </div>
+                <div class="cta-group">
+                    <a href="#prenota" class="btn btn-primary" onclick="showPage('home')">Prenota un Tavolo</a>
+                    <a href="#menu" class="btn btn-secondary" onclick="showPage('home')">Scopri il Menu</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="atmosfera">
+            <div class="atmosfera-content fade-in">
+                <h2>Lasciati coccolare dal piacere di un gusto unico e ricercato in un ambiente familiare</h2>
+            </div>
+        </section>
+
+        <section class="storia" id="storia">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2>La Nostra Storia</h2>
+                    <p>Due amici, un sogno, una missione</p>
+                </div>
+                <div class="storia-content">
+                    <div class="storia-text fade-in">
+                        <p>
+                            <strong>La Casina di Alice</strong> nasce nel 2013 dalla passione di <strong>Giulio La Rosa</strong> e <strong>Nicola Manganiello</strong>, 
+                            due amici uniti dall'amore per il mangiar sano e il rispetto per gli animali.
+                        </p>
+                        <p>
+                            La nostra missione era ambiziosa: volevamo dimostrare che la cucina vegetale, oltre che etica e sostenibile, 
+                            può essere raffinata, creativa e capace di sorprendere anche i palati più esigenti.
+                        </p>
+                        <div class="storia-highlight">
+                            "Oggi siamo orgogliosi di essere considerati uno dei migliori ristoranti di Livorno, 
+                            amati da vegani, vegetariani e onnivori."
+                        </div>
+                    </div>
+                    <div class="storia-stats fade-in">
+                        <div class="stat">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">Anni di attività</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Bio & Veg</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">#1</span>
+                            <span class="stat-label">Su TripAdvisor</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">∞</span>
+                            <span class="stat-label">Amore per gli animali</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section" id="menu">
+            <div class="section-header fade-in">
+                <h2>Menu Inverno</h2>
+                <p>Piatti stagionali, ingredienti biologici, creatività senza limiti</p>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="menu-card fade-in">
+                    <h3>Tagliere di Formaggi Vegan</h3>
+                    <p>I nostri formaggi vegan morbidi e a pasta dura serviti con finta mortadella, marmellata, mostarda, giardiniera e chips di verdure</p>
+                    <div class="menu-footer">
+                        <span class="price">€13</span>
+                        <span class="allergeni">Allergeni: 5, 8</span>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in">
+                    <h3>Bavarese al Broccolo</h3>
+                    <p>Accompagnata da cipolla di Tropea in agrodolce e in crema, glassa di balsamico e colatura di anacardi. A finire, cialda di fagiolo mungo nero</p>
+                    <div class="menu-footer">
+                        <span class="price">€12</span>
+                        <span class="allergeni">Allergeni: 3, 4, 7, 8</span>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in">
+                    <h3>Millefoglie di Verdure</h3>
+                    <p>Servita con maionese alla barbabietola e pisellini stufati con nido croccante di finocchio e cavolo viola</p>
+                    <div class="menu-footer">
+                        <span class="price">€12</span>
+                        <span class="allergeni">Allergeni: 3, 5, 8</span>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in">
+                    <h3>Paccheri Ripieni di Nicotta</h3>
+                    <p>La nostra crema di anacardi e soia, gratinati al forno e serviti con salsa di pomodorini, pesto di basilico e fonduta</p>
+                    <div class="menu-footer">
+                        <span class="price">€14</span>
+                        <span class="allergeni">Allergeni: 1, 3, 4, 5, 8</span>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in">
+                    <h3>Gnocchetti Mantecati a Freddo</h3>
+                    <p>All'aglio nero, carbone vegetale e oli aromatici, serviti con pesto di cavolo e arancia, mandorle tostate e scaglie di formaggio</p>
+                    <div class="menu-footer">
+                        <span class="price">€15</span>
+                        <span class="allergeni">Allergeni: 1, 3, 4, 5, 8</span>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in">
+                    <h3>Risotto al Miso</h3>
+                    <p>Di riso bianco, rafano e sedano rapa mantecato con olio extravergine aromatico. Un cremoso di zucca si nasconde al suo interno</p>
+                    <div class="menu-footer">
+                        <span class="price">€14</span>
+                        <span class="allergeni">Allergeni: 3, 5, 7, 8</span>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in">
+                    <h3>Trancetto di "Baccalà"</h3>
+                    <p>Di cavolfiore cotto con verza stufata, olive taggiasche e capperi e macchiato al pomodoro con salsa che richiama il mare</p>
+                    <div class="menu-footer">
+                        <span class="price">€14</span>
+                        <span class="allergeni">Allergeni: 3, 5, 7</span>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in">
+                    <h3>Brasato di Seitan</h3>
+                    <p>Alle prugne cotto sottovuoto con erbe aromatiche e vino rosso, servito con pleurotus piastrati e crema vellutata di topinambur</p>
+                    <div class="menu-footer">
+                        <span class="price">€14</span>
+                        <span class="allergeni">Allergeni: 1, 3, 7</span>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in">
+                    <h3>Carciofo Farcito</h3>
+                    <p>Con lenticchie e servito su tartare di cipolle glassate e porcini. A finire, polenta fritta, maionese alla zucca, nocciole e cialda di pane croccante</p>
+                    <div class="menu-footer">
+                        <span class="price">€15</span>
+                        <span class="allergeni">Allergeni: 1, 3, 4, 5, 7, 8</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-note fade-in">
+                <p><strong>Acqua €2 | Coperto €2</strong></p>
+                <p>I nostri formaggi sono in vendita. Chiedi al nostro personale.</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">
+                    1=Glutine 2=Arachidi 3=Soia 4=Frutta a guscio 5=Sedano 6=Sesamo 7=Solfiti 8=Senape
+                </p>
+            </div>
+        </section>
+
+        <section class="prenotazione" id="prenota">
+            <div class="section-header fade-in">
+                <h2>Prenota il tuo tavolo</h2>
+                <p>Vi aspettiamo in via Leonardo Cambini 14, primo piano di una palazzina degli inizi del '900</p>
+            </div>
+            
+            <div class="booking-widget fade-in">
+                <form class="booking-form">
+                    <div class="form-group">
+                        <label>Data</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ora</label>
+                        <select required>
+                            <option>19:30</option>
+                            <option>20:00</option>
+                            <option>20:30</option>
+                            <option>21:00</option>
+                            <option>21:30</option>
+                            <option>12:30</option>
+                            <option>13:00</option>
+                            <option>13:30</option>
+                            <option>14:00</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Persone</label>
+                        <select required>
+                            <option>2 persone</option>
+                            <option>3 persone</option>
+                            <option>4 persone</option>
+                            <option>5-8 persone</option>
+                            <option>8+ persone</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nome</label>
+                        <input type="text" placeholder="Il tuo nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefono</label>
+                        <input type="tel" placeholder="+39..." required>
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: flex-end;">
+                        <button type="submit" class="btn-verde">Prenota Ora</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="contact-info fade-in">
+                <div class="contact-item">
+                    📞 <a href="tel:+393297320679">+39 329 732 0679</a>
+                </div>
+                <div class="contact-item">
+                    📍 Via Leonardo Cambini 14, Livorno
+                </div>
+                <div class="contact-item">
+                    ✉️ <a href="mailto:lacasinadialice@gmail.com">lacasinadialice@gmail.com</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Orari di Apertura</h3>
+                    <p><strong>Cena:</strong> Tutte le sere 19:30 - 23:00</p>
+                    <p><strong>Pranzo:</strong> Mercoledì-Domenica 12:30 - 15:00</p>
+                    <p><strong>Lunedì e Martedì:</strong> Pranzo chiuso</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contatti</h3>
+                    <p>📍 Via Leonardo Cambini 14<br>57125 Livorno</p>
+                    <p>📞 <a href="tel:+393297320679">+39 329 732 0679</a></p>
+                    <p>✉️ <a href="mailto:lacasinadialice@gmail.com">lacasinadialice@gmail.com</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Seguici</h3>
+                    <p>Rimani aggiornato su eventi e novità</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/lacasinadialicebio/" target="_blank" title="Instagram">IG</a>
+                        <a href="https://www.facebook.com/lacasinadialice/" target="_blank" title="Facebook">FB</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 La Casina di Alice. Tutti i diritti riservati.</p>
+            </div>
+        </footer>
+
+        <section class="legal-section">
+            <div class="legal-content">
+                <p>
+                    <strong>La Casina di Alice Sas</strong> - Via Giovanni Marradi 149, 57125 Livorno (LI) | P.IVA 01598750493 | REA LI141555
+                </p>
+                <div class="legal-links">
+                    <a onclick="showPage('privacy')">Privacy Policy</a>
+                    <a onclick="showPage('cookie')">Cookie Policy</a>
+                    <a onclick="showPage('termini')">Termini e Condizioni</a>
+                    <a href="mailto:miracoliinmusica@pec.it">PEC: miracoliinmusica@pec.it</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PRIVACY PAGE -->
+    <div id="privacy-page" class="legal-page">
+        <a onclick="showPage('home')" class="back-link">← Torna al sito</a>
+        
+        <h1>Privacy Policy</h1>
+        <p><em>Ultimo aggiornamento: 20 febbraio 2025</em></p>
+
+        <div class="highlight-box">
+            <p><strong>La Casina di Alice Sas</strong> ("noi", "ci" o "nostro") gestisce il sito web lacasinadialice.it (di seguito il "Servizio").</p>
+            <p>Questa pagina vi informa delle nostre politiche riguardanti la raccolta, l'uso e la divulgazione dei dati personali quando utilizzate il nostro Servizio.</p>
+        </div>
+
+        <h2>1. Titolare del Trattamento</h2>
+        <p>
+            <strong>Denominazione:</strong> La Casina di Alice Sas<br>
+            <strong>Sede legale:</strong> Via Giovanni Marradi 149, 57125 Livorno (LI)<br>
+            <strong>Sede operativa:</strong> Via Leonardo Cambini 14, 57125 Livorno<br>
+            <strong>P.IVA:</strong> 01598750493<br>
+            <strong>REA:</strong> LI141555<br>
+            <strong>Email:</strong> <a href="mailto:lacasinadialice@gmail.com">lacasinadialice@gmail.com</a><br>
+            <strong>PEC:</strong> <a href="mailto:miracoliinmusica@pec.it">miracoliinmusica@pec.it</a><br>
+            <strong>Telefono:</strong> <a href="tel:+393297320679">+39 329 732 0679</a>
+        </p>
+
+        <h2>2. Dati Personali Raccolti</h2>
+        <p>Raccogliamo i seguenti dati personali attraverso il form di prenotazione:</p>
+        <ul>
+            <li><strong>Nome e cognome</strong> - per identificare la prenotazione</li>
+            <li><strong>Numero di telefono</strong> - per confermare la prenotazione</li>
+            <li><strong>Indirizzo email</strong> (opzionale) - per inviare conferme</li>
+            <li><strong>Data e ora della prenotazione</strong> - per gestire il servizio</li>
+            <li><strong>Numero di coperti</strong> - per organizzare il tavolo</li>
+        </ul>
+
+        <h2>3. Base Giuridica del Trattamento</h2>
+        <p>Il trattamento dei dati personali si basa su:</p>
+        <ul>
+            <li><strong>Esecuzione di un contratto</strong> (art. 6, par. 1, lett. b del GDPR)</li>
+            <li><strong>Adempimento di obblighi legali</strong> (art. 6, par. 1, lett. c del GDPR)</li>
+            <li><strong>Legittimo interesse</strong> (art. 6, par. 1, lett. f del GDPR)</li>
+        </ul>
+
+        <h2>4. Finalità del Trattamento</h2>
+        <p>Utilizziamo i dati raccolti per:</p>
+        <ul>
+            <li>Gestire e confermare le prenotazioni</li>
+            <li>Comunicare con i clienti riguardo al servizio</li>
+            <li>Adempiere agli obblighi di legge (fatturazione, contabilità)</li>
+            <li>Migliorare la qualità del nostro servizio</li>
+        </ul>
+
+        <h2>5. Conservazione dei Dati</h2>
+        <ul>
+            <li><strong>Dati di prenotazione:</strong> 12 mesi dalla data del pasto</li>
+            <li><strong>Dati fiscali:</strong> 10 anni (obbligo di legge)</li>
+            <li><strong>Dati per marketing:</strong> fino alla revoca del consenso</li>
+        </ul>
+
+        <h2>6. Diritti dell'Interessato</h2>
+        <p>Ai sensi degli artt. 15-22 del GDPR, hai diritto di:</p>
+        <ul>
+            <li><strong>Accesso</strong> - conferma del trattamento dati</li>
+            <li><strong>Rettifica</strong> - correzione dati inesatti</li>
+            <li><strong>Cancellazione</strong> ("diritto all'oblio")</li>
+            <li><strong>Limitazione</strong> - limitazione del trattamento</li>
+            <li><strong>Portabilità</strong> - ricezione dati in formato strutturato</li>
+            <li><strong>Opposizione</strong> - opposizione al trattamento</li>
+        </ul>
+
+        <p>Per esercitare questi diritti, contattaci a:</p>
+        <p>
+            📧 <a href="mailto:lacasinadialice@gmail.com">lacasinadialice@gmail.com</a><br>
+            📧 <a href="mailto:miracoliinmusica@pec.it">miracoliinmusica@pec.it</a><br>
+            📞 <a href="tel:+393297320679">+39 329 732 0679</a>
+        </p>
+
+        <h2>7. Reclami</h2>
+        <p>Se ritieni che il trattamento dei tuoi dati violi il GDPR, hai il diritto di proporre reclamo al <strong>Garante per la Protezione dei Dati Personali</strong>:</p>
+        <p>
+            Sito web: <a href="https://www.garanteprivacy.it" target="_blank">www.garanteprivacy.it</a><br>
+            Email: <a href="mailto:garante@gpdp.it">garante@gpdp.it</a><br>
+            Indirizzo: Piazza Venezia 11, 00187 Roma
+        </p>
+
+        <h2>8. Sicurezza dei Dati</h2>
+        <p>Adottiamo misure di sicurezza tecniche e organizzative adeguate per proteggere i dati personali da accessi non autorizzati, alterazioni, divulgazioni o distruzioni.</p>
+
+        <h2>9. Modifiche alla Privacy Policy</h2>
+        <p>Potremmo aggiornare la nostra Privacy Policy periodicamente. Ti informeremo di eventuali modifiche pubblicando la nuova Privacy Policy su questa pagina.</p>
+
+        <h2>10. Contatti</h2>
+        <p>Per qualsiasi domanda riguardante questa Privacy Policy, contattaci:</p>
+        <p>
+            <strong>La Casina di Alice Sas</strong><br>
+            Via Leonardo Cambini 14, 57125 Livorno<br>
+            📞 <a href="tel:+393297320679">+39 329 732 0679</a><br>
+            ✉️ <a href="mailto:lacasinadialice@gmail.com">lacasinadialice@gmail.com</a><br>
+            ✉️ <a href="mailto:miracoliinmusica@pec.it">miracoliinmusica@pec.it</a>
+        </p>
+
+        <div style="margin-top: 3rem; text-align: center;">
+            <a onclick="showPage('home')" class="back-link">← Torna al sito principale</a>
+        </div>
+    </div>
+
+    <!-- COOKIE PAGE -->
+    <div id="cookie-page" class="legal-page">
+        <a onclick="showPage('home')" class="back-link">← Torna al sito</a>
+        
+        <h1>Cookie Policy</h1>
+        <p><em>Ultimo aggiornamento: 20 febbraio 2025</em></p>
+
+        <div class="highlight-box">
+            <p>Questa Cookie Policy spiega cosa sono i cookie, come li utilizziamo su lacasinadialice.it, e come puoi gestirli.</p>
+        </div>
+
+        <h2>1. Cosa sono i Cookie</h2>
+        <p>I cookie sono piccoli file di testo che i siti web visitati dall'utente inviano al suo terminale (computer, tablet, smartphone), dove vengono memorizzati per essere poi ritrasmessi agli stessi siti alla visita successiva.</p>
+
+        <h2>2. Titolare del Trattamento</h2>
+        <p>
+            <strong>La Casina di Alice Sas</strong><br>
+            Via Giovanni Marradi 149, 57125 Livorno (LI)<br>
+            P.IVA: 01598750493 | REA: LI141555<br>
+            Email: <a href="mailto:lacasinadialice@gmail.com">lacasinadialice@gmail.com</a><br>
+            PEC: <a href="mailto:miracoliinmusica@pec.it">miracoliinmusica@pec.it</a>
+        </p>
+
+        <h2>3. Tipologie di Cookie Utilizzati</h2>
+        
+        <h3>3.1 Cookie Tecnici (Necessari)</h3>
+        <p>Questi cookie sono essenziali per il corretto funzionamento del sito e non possono essere disattivati. Non raccolgono informazioni personali.</p>
+        
+        <table class="cookie-table">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Tipologia</th>
+                    <th>Scadenza</th>
+                    <th>Finalità</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>session</td>
+                    <td>Sessione</td>
+                    <td>Fine sessione</td>
+                    <td>Mantiene lo stato della sessione utente</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>3.2 Cookie di Terze Parti</h3>
+        <table class="cookie-table">
+            <thead>
+                <tr>
+                    <th>Servizio</th>
+                    <th>Fornitore</th>
+                    <th>Finalità</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Google Fonts</td>
+                    <td>Google LLC</td>
+                    <td>Caricamento font tipografici</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>4. Base Giuridica</h2>
+        <p>L'installazione di cookie tecnici non richiede il consenso dell'utente (art. 122, comma 1, del D.lgs. 196/2003).</p>
+
+        <h2>5. Come Gestire i Cookie</h2>
+        <p>Puoi gestire le preferenze relative ai cookie attraverso le impostazioni del tuo browser:</p>
+        <ul>
+            <li><a href="https://support.google.com/chrome/answer/95647" target="_blank">Google Chrome</a></li>
+            <li><a href="https://support.mozilla.org/it/kb/Gestione%20dei%20cookie" target="_blank">Mozilla Firefox</a></li>
+            <li><a href="https://support.apple.com/it-it/guide/safari/sfri11471/mac" target="_blank">Safari</a></li>
+            <li><a href="https://support.microsoft.com/it-it/microsoft-edge/eliminare-i-cookie-in-microsoft-edge" target="_blank">Microsoft Edge</a></li>
+        </ul>
+
+        <h2>6. Modifiche alla Cookie Policy</h2>
+        <p>Ci riserviamo il diritto di modificare questa Cookie Policy in qualsiasi momento.</p>
+
+        <h2>7. Contatti</h2>
+        <p>
+            📧 <a href="mailto:lacasinadialice@gmail.com">lacasinadialice@gmail.com</a><br>
+            📧 <a href="mailto:miracoliinmusica@pec.it">miracoliinmusica@pec.it</a><br>
+            📞 <a href="tel:+393297320679">+39 329 732 0679</a>
+        </p>
+
+        <div style="margin-top: 3rem; text-align: center;">
+            <a onclick="showPage('home')" class="back-link">← Torna al sito principale</a>
+        </div>
+    </div>
+
+    <!-- TERMINI PAGE -->
+    <div id="termini-page" class="legal-page">
+        <a onclick="showPage('home')" class="back-link">← Torna al sito</a>
+        
+        <h1>Termini e Condizioni di Utilizzo</h1>
+        <p><em>Ultimo aggiornamento: 20 febbraio 2025</em></p>
+
+        <div class="highlight-box">
+            <p>Benvenuto sul sito web de <strong>La Casina di Alice Sas</strong>. Accedendo e utilizzando questo sito, accetti i seguenti termini e condizioni.</p>
+        </div>
+
+        <h2>1. Informazioni Generali</h2>
+        <p>
+            <strong>Denominazione:</strong> La Casina di Alice Sas<br>
+            <strong>Sede legale:</strong> Via Giovanni Marradi 149, 57125 Livorno (LI)<br>
+            <strong>Sede operativa:</strong> Via Leonardo Cambini 14, 57125 Livorno<br>
+            <strong>P.IVA:</strong> 01598750493<br>
+            <strong>REA:</strong> LI141555<br>
+            <strong>Telefono:</strong> <a href="tel:+393297320679">+39 329 732 0679</a><br>
+            <strong>Email:</strong> <a href="mailto:lacasinadialice@gmail.com">lacasinadialice@gmail.com</a><br>
+            <strong>PEC:</strong> <a href="mailto:miracoliinmusica@pec.it">miracoliinmusica@pec.it</a>
+        </p>
+
+        <h2>2. Accettazione dei Termini</h2>
+        <p>L'accesso e l'utilizzo del sito lacasinadialice.it comportano l'accettazione integrale dei presenti Termini e Condizioni.</p>
+
+        <h2>3. Prenotazioni</h2>
+        
+        <h3>3.1 Processo di Prenotazione</h3>
+        <p>Le prenotazioni possono essere effettuate:</p>
+        <ul>
+            <li>Telefonicamente al numero <a href="tel:+393297320679">+39 329 732 0679</a></li>
+            <li>Via email all'indirizzo <a href="mailto:lacasinadialice@gmail.com">lacasinadialice@gmail.com</a></li>
+            <li>Tramite il form di prenotazione sul sito (non vincolante fino a conferma)</li>
+        </ul>
+
+        <h3>3.2 Conferma Prenotazione</h3>
+        <div class="warning-box">
+            <p><strong>Importante:</strong> La prenotazione tramite il form online non costituisce conferma definitiva. La Casina di Alice si riserva il diritto di confermare o meno la prenotazione contattando il cliente ai recapiti forniti entro 24 ore dalla richiesta.</p>
+        </div>
+
+        <h3>3.3 Cancellazioni</h3>
+        <ul>
+            <li>Si prega di avvisare almeno 24 ore prima per tavoli fino a 4 persone</li>
+            <li>48 ore per gruppi superiori</li>
+            <li>In caso di no-show senza preavviso, ci riserviamo il diritto di richiedere caparra per future prenotazioni</li>
+        </ul>
+
+        <h2>4. Menu e Prezzi</h2>
+        <p>I piatti proposti sono soggetti a disponibilità stagionale. I prezzi possono subire variazioni senza preavviso.</p>
+
+        <h2>5. Allergeni</h2>
+        <div class="warning-box">
+            <p>È responsabilità del cliente comunicare eventuali intolleranze o allergie al momento della prenotazione o all'arrivo in sala.</p>
+        </div>
+
+        <h2>6. Proprietà Intellettuale</h2>
+        <p>Tutti i contenuti del sito sono di proprietà esclusiva de La Casina di Alice Sas. È vietata la riproduzione senza autorizzazione.</p>
+
+        <h2>7. Legge Applicabile</h2>
+        <p>I presenti Termini sono regolati dalla legge italiana. Foro competente: Livorno.</p>
+
+        <h2>8. Contatti</h2>
+        <p>
+            <strong>La Casina di Alice Sas</strong><br>
+            Via Leonardo Cambini 14, 57125 Livorno<br>
+            📞 <a href="tel:+393297320679">+39 329 732 0679</a><br>
+            ✉️ <a href="mailto:lacasinadialice@gmail.com">lacasinadialice@gmail.com</a><br>
+            ✉️ <a href="mailto:miracoliinmusica@pec.it">miracoliinmusica@pec.it</a>
+        </p>
+
+        <div style="margin-top: 3rem; text-align: center;">
+            <a onclick="showPage('home')" class="back-link">← Torna al sito principale</a>
+        </div>
+    </div>
+
+    <script>
+        // Gestione navigazione pagine
+        function showPage(page) {
+            // Nascondi tutte le pagine
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('privacy-page').classList.remove('active');
+            document.getElementById('cookie-page').classList.remove('active');
+            document.getElementById('termini-page').classList.remove('active');
+            
+            // Mostra la pagina richiesta
+            if (page === 'home') {
+                document.getElementById('home-page').style.display = 'block';
+                window.scrollTo(0, 0);
+            } else {
+                document.getElementById(page + '-page').classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Animazioni scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll per link interni
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Form prenotazione
+        document.querySelector('.booking-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Grazie per la prenotazione! Ti contatteremo presto per confermare.');
+        });
+    </script>
+</body>
+</html>
